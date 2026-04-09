@@ -1,0 +1,50 @@
+# simulation_settings.txt
+# Numerical settings for COMSOL simulations
+
+[solver]
+software = COMSOL Multiphysics
+eigenfrequency_solver = ARPACK
+relative_tolerance = 1e-15
+calculation_type = eigenfrequency analysis
+
+[general_mesh]
+mesh_type = free triangular mesh
+local_refinement_regions = dielectric rods, central air region
+maximum_frequency_considered = 160 THz
+minimum_wavelength_in_dielectric = approximately 0.5 um
+
+[mesh_global]
+maximum_element_size = 0.5/6 um
+minimum_element_size = 0.5/60 um
+
+
+[mesh_local_refinement]
+target_regions = dielectric rods and central air region
+characteristic_region_size = approximately 135 nm
+maximum_element_size = 0.5/18 um
+minimum_element_size = 0.5/120 um
+
+
+[PML_for_supermode_model]
+geometry_type = circular PML
+applicable_structure = hexagonal supermode model
+
+
+[convergence_test_mesh]
+test_case = M = 4
+mesh_scan_range = gradually reduced from coarse mesh to 0.5/18 um local maximum size
+
+
+[convergence_test_PML]
+test_case = M = 4
+PML_thickness_scan_range = 7 um to 11 um
+
+
+[final_adopted_settings]
+final_PML_thickness = 8 um
+final_mesh_size_local_max = 0.5/18 um
+
+[physical_assumptions]
+material_model = lossless dielectric with purely real permittivity
+nonradiative_losses_neglected = material absorption, disorder scattering
+dominant_loss_channel = radiative loss

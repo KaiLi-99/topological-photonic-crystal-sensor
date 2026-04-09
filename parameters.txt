@@ -1,0 +1,51 @@
+# parameters.txt
+# Key structural parameters for:
+# "Ultrahigh-Q Fano resonance based on coupled topological corner states in kagome photonic crystals"
+
+[material]
+background_refractive_index = 1.0
+dielectric_refractive_index = 3.43
+material_type = lossless dielectric (purely real permittivity)
+
+[lattice]
+lattice_type = kagome photonic crystal
+lattice_constant_a = 0.75 um
+rod_shape = square
+rod_side_length_l = 0.18a = 0.135 um
+
+[topological_unit_cells]
+critical_distance_dc = 0.2165 um
+PC1_distance_d1 = 0.1065 um
+PC2_distance_d2 = 0.3265 um
+PC1_topological_index = [0,0]
+PC2_topological_index = [-1,1]
+
+[band_structure]
+polarization = TM
+k_path = K-Gamma-M-K
+
+[triangular_box_for_single_TCS]
+triangle_side_length = 15a
+
+
+[coupled_TCS_supermode_structure]
+structure_type = two mirror-symmetric triangular PC2 cavities embedded in PC1
+each_triangle_side_length = 15a
+distance_definition = L = M*a/sqrt(3) + l*(1 + sqrt(3))
+example_coupling_distance_index_M = 4
+
+
+
+[TCCS_device]
+waveguide_cavity_system = topological edge state waveguide coupled to dual TCS resonators
+resonator_triangle_side_length = 7a
+corner_rod_enlargement = 1.2l
+
+
+[sensing]
+background_index_scan_range = 1.000 to 1.010
+
+
+[defect_robustness]
+defect_types = 1 positional defect + 1 material defect + 3 vacancy defects
+
